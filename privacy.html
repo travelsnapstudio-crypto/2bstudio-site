@@ -1,103 +1,363 @@
-<!doctype html>
+
+
+Privacy · HTML
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — 2B Studio</title>
-  <style>
-    body {
-      margin: 0;
-      background: #ECE9E2;
-      color: #171410;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — 2B Studio</title>
+<meta name="description" content="Privacy policy for 2B Studio apps.">
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+ 
+<style>
+  :root {
+    --paper: #ECE9E2;
+    --ink: #171410;
+    --ink-mute: #6B655C;
+    --rule: #171410;
+    --accent: #E03B2C;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    --serif: 'Fraunces', 'Times New Roman', serif;
+    --han: 'Noto Serif TC', 'Songti TC', 'STSong', serif;
+  }
+ 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+ 
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+    position: relative;
+  }
+ 
+  /* binding rule — same as index */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 32px;
+    width: 1px;
+    background: var(--ink);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+ 
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 40px 96px 92px;
+  }
+ 
+  /* ===== masthead (same as index, but 2B STUDIO is a link back home) ===== */
+ 
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 56px;
+  }
+ 
+  .wordmark {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 120ms ease;
+  }
+ 
+  .wordmark:hover {
+    color: var(--accent);
+  }
+ 
+  .meta {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+ 
+  /* ===== document header ===== */
+ 
+  .doc-header {
+    margin-bottom: 56px;
+  }
+ 
+  .doc-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 16px;
+  }
+ 
+  .doc-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+ 
+  .doc-date {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: 0.02em;
+  }
+ 
+  /* ===== body copy ===== */
+ 
+  .doc-intro {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 56px;
+    max-width: 560px;
+  }
+ 
+  h2 {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: 48px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(23, 20, 16, 0.15);
+  }
+ 
+  h3 {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 28px 0 10px;
+    letter-spacing: -0.005em;
+  }
+ 
+  p {
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 14px;
+    max-width: 620px;
+  }
+ 
+  p strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+ 
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(23, 20, 16, 0.3);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 120ms ease;
+  }
+ 
+  a:hover {
+    text-decoration-color: var(--accent);
+    color: var(--accent);
+  }
+ 
+  /* ===== app-specific section (Guang) ===== */
+ 
+  .app-section {
+    margin: 56px 0;
+    padding: 32px 32px 32px 28px;
+    border-left: 2px solid var(--accent);
+    background: rgba(255, 255, 255, 0.35);
+  }
+ 
+  .app-section h2 {
+    border-bottom: none;
+    margin-top: 0;
+    margin-bottom: 8px;
+    padding-bottom: 0;
+    color: var(--ink);
+    font-size: 12px;
+  }
+ 
+  .app-section-name {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+ 
+  .app-section-name .han {
+    font-family: var(--han);
+    color: var(--ink-mute);
+    margin-left: 6px;
+  }
+ 
+  .app-section-scope {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-mute);
+    font-style: italic;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(23, 20, 16, 0.12);
+  }
+ 
+  /* ===== colophon ===== */
+ 
+  .colophon {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+ 
+  .colophon a {
+    color: var(--ink-mute);
+    text-decoration: none;
+    transition: color 120ms ease;
+  }
+ 
+  .colophon a:hover {
+    color: var(--accent);
+  }
+ 
+  .colophon-left {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+ 
+  /* ===== responsive ===== */
+ 
+  @media (max-width: 640px) {
+    body::before {
+      left: 16px;
     }
-    main {
-      max-width: 760px;
-      padding: 88px 28px;
-      margin: 0 auto;
+    .page {
+      padding: 40px 24px 64px 48px;
     }
-    h1 {
-      font-size: 38px;
-      letter-spacing: -0.03em;
-      margin: 0 0 12px;
+    .doc-title {
+      font-size: 36px;
     }
-    h2 {
-      font-size: 18px;
-      margin: 44px 0 12px;
+    .doc-intro {
+      font-size: 17px;
     }
-    h3 {
-      font-size: 15px;
-      margin: 24px 0 8px;
+    .app-section {
+      padding: 24px 20px 24px 20px;
     }
-    p, li {
-      font-size: 16px;
-      color: rgba(23, 20, 16, 0.74);
+    .colophon {
+      flex-direction: column;
+      align-items: flex-start;
     }
-    a {
-      color: #171410;
-      text-underline-offset: 4px;
-    }
-    .meta {
-      margin-bottom: 48px;
-      color: rgba(23, 20, 16, 0.52);
-    }
-    .app {
-      border-left: 2px solid rgba(23, 20, 16, 0.28);
-      padding-left: 20px;
-      margin: 44px 0;
-    }
-    .app h2 {
-      margin-top: 0;
-    }
-    .scope {
-      font-size: 14px;
-      color: rgba(23, 20, 16, 0.52);
-      margin-top: 0;
-    }
-  </style>
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
 </head>
 <body>
-  <main>
-    <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: 1 August 2026</p>
-
-    <p>2B Studio makes small iOS apps. This policy explains how our apps and support channels handle information.</p>
-
-    <h2>Information we collect</h2>
-    <p>Our apps do not collect personal information unless a specific app clearly says otherwise.</p>
-    <p>We do not sell personal information. We do not use third-party advertising trackers.</p>
-
-    <h2>Support email</h2>
-    <p>If you contact us by email, we receive the email address you use, the contents of your message, and any information you choose to include. We use this only to reply to support requests, bug reports, or questions.</p>
-
-    <h2>App data</h2>
-    <p>Where possible, app data is stored on your device. If a future app adds account features, cloud sync, social features, or AI services, this policy will be updated before release.</p>
-
-    <section class="app">
-      <h2>Guang (光)</h2>
-      <p class="scope">This section applies only to Guang (光). The other sections of this policy apply to all 2B Studio apps.</p>
-
-      <p>Guang reads the date and location that your camera already wrote into your photos, and uses them to light up the cities you have been to. Your photos stay in your iPhone photo library. We do not upload, copy, or back them up, and all statistics are calculated on your device.</p>
-
-      <h3>Maps (Mapbox)</h3>
-      <p>The map in Guang is provided by Mapbox. When the map is shown, the app requests map tiles from Mapbox. That request carries the area of the map you are currently looking at, along with basic device information such as device model, operating system version, and Mapbox SDK version.</p>
-      <p>Mapbox telemetry (anonymous usage and location reporting) is <strong>turned off by default</strong> in Guang. You can turn it on or off yourself at any time inside the app, under <strong>You → Privacy → Mapbox anonymous usage statistics</strong> (在 App 裡是「我 → 隱私 → Mapbox 匿名使用統計」).</p>
-      <p>We do not send your photos, the contents of your photo library, or the list of cities the app has found to Mapbox, or to anyone else.</p>
-      <p>Mapbox has its own privacy policy: <a href="https://www.mapbox.com/legal/privacy">mapbox.com/legal/privacy</a>.</p>
-    </section>
-
-    <h2>Analytics and diagnostics</h2>
-    <p>We may use information provided by Apple, such as crash reports, diagnostics, and App Store analytics, to understand and improve our apps. This information is handled according to Apple’s privacy practices and your device settings.</p>
-
-    <h2>Children</h2>
-    <p>Our apps are not designed to knowingly collect personal information from children. If you believe a child has provided personal information to us, contact us and we will delete it where applicable.</p>
-
-    <h2>Data retention and deletion</h2>
-    <p>Support emails may be retained as long as needed to handle the request and maintain a record of app support. You may request deletion of support correspondence by contacting us.</p>
-
-    <h2>Contact</h2>
-    <p>For privacy questions or deletion requests, contact <a href="mailto:privacy@2bstudio.app">privacy@2bstudio.app</a>.</p>
-  </main>
+ 
+<div class="page">
+ 
+  <header class="masthead">
+    <a href="/" class="wordmark">2B Studio</a>
+    <div class="meta">London · MMXXVI</div>
+  </header>
+ 
+  <div class="doc-header">
+    <div class="doc-eyebrow">Legal</div>
+    <h1 class="doc-title">Privacy Policy</h1>
+    <div class="doc-date">Last updated: 1 August 2026</div>
+  </div>
+ 
+  <p class="doc-intro">
+    2B Studio makes small iOS apps. This policy explains how our apps and support channels handle information.
+  </p>
+ 
+  <h2>Information we collect</h2>
+  <p>Our apps do not collect personal information unless a specific app clearly says otherwise.</p>
+  <p>We do not sell personal information. We do not use third-party advertising trackers.</p>
+ 
+  <h2>Support email</h2>
+  <p>If you contact us by email, we receive the email address you use, the contents of your message, and any information you choose to include. We use this only to reply to support requests, bug reports, or questions.</p>
+ 
+  <h2>App data</h2>
+  <p>Where possible, app data is stored on your device. If a future app adds account features, cloud sync, social features, or AI services, this policy will be updated before release.</p>
+ 
+  <section class="app-section">
+    <h2>App-specific</h2>
+    <div class="app-section-name">Guang <span class="han">光</span></div>
+    <p class="app-section-scope">Applies only to Guang (光). If you use another 2B Studio app, you can skip this section.</p>
+ 
+    <p>Guang reads the date and location that your camera already wrote into your photos, and uses them to light up the cities you have been to. Your photos stay in your iPhone photo library. We do not upload, copy, or back them up, and all statistics are calculated on your device.</p>
+ 
+    <h3>Maps (Mapbox)</h3>
+    <p>The map in Guang is provided by Mapbox. When the map is shown, the app requests map tiles from Mapbox. That request carries the area of the map you are currently looking at, along with basic device information such as device model, operating system version, and Mapbox SDK version.</p>
+    <p>Mapbox telemetry (anonymous usage and location reporting) is <strong>turned off by default</strong> in Guang. You can turn it on or off yourself at any time inside the app, under <strong>You → Privacy → Mapbox anonymous usage statistics</strong> (在 App 裡是「我 → 隱私 → Mapbox 匿名使用統計」).</p>
+    <p>We do not send your photos, the contents of your photo library, or the list of cities the app has found to Mapbox, or to anyone else.</p>
+    <p>Mapbox has its own privacy policy: <a href="https://www.mapbox.com/legal/privacy">mapbox.com/legal/privacy</a>.</p>
+  </section>
+ 
+  <h2>Analytics and diagnostics</h2>
+  <p>We may use information provided by Apple, such as crash reports, diagnostics, and App Store analytics, to understand and improve our apps. This information is handled according to Apple's privacy practices and your device settings.</p>
+ 
+  <h2>Children</h2>
+  <p>Our apps are not designed to knowingly collect personal information from children. If you believe a child has provided personal information to us, contact us and we will delete it where applicable.</p>
+ 
+  <h2>Data retention and deletion</h2>
+  <p>Support emails may be retained as long as needed to handle the request and maintain a record of app support. You may request deletion of support correspondence by contacting us.</p>
+ 
+  <h2>Contact</h2>
+  <p>For privacy questions or deletion requests, contact <a href="mailto:privacy@2bstudio.app">privacy@2bstudio.app</a>.</p>
+ 
+  <footer class="colophon">
+    <div class="colophon-left">
+      <span>© MMXXVI 2B Studio</span>
+      <a href="/">Apps</a>
+      <a href="mailto:support@2bstudio.app">Contact</a>
+    </div>
+    <div>Made in London</div>
+  </footer>
+ 
+</div>
+ 
 </body>
 </html>
+ 
+
+
