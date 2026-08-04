@@ -1,40 +1,454 @@
-import SafariServices
-import SwiftUI
 
-struct SettingsView: View {
-    @State private var showingStudio = false
-    
-    var body: some View {
-        List {
-            // ...其他設定
-            
-            Section {
-                Button {
-                    showingStudio = true
-                } label: {
-                    HStack {
-                        Text("Made by 2B Studio")
-                        Spacer()
-                        Image(systemName: "arrow.up.right")
-                            .foregroundStyle(.secondary)
-                            .font(.footnote)
-                    }
-                }
-                .foregroundStyle(.primary)
-            }
-        }
-        .sheet(isPresented: $showingStudio) {
-            SafariView(url: URL(string: "https://kuan-london.github.io/apps/")!)
-        }
-    }
-}
 
-struct SafariView: UIViewControllerRepresentable {
-    let url: URL
-    
-    func makeUIViewController(context: Context) -> SFSafariViewController {
-        SFSafariViewController(url: url)
+Index · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2B Studio — Apps by Kuan · London</title>
+<meta name="description" content="Small, deliberate iOS tools. Made in London by Kuan.">
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+ 
+<style>
+  :root {
+    --paper: #ECE9E2;
+    --ink: #171410;
+    --ink-mute: #6B655C;
+    --rule: #171410;
+    --accent: #E03B2C;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    --serif: 'Fraunces', 'Times New Roman', serif;
+    --han: 'Noto Serif TC', 'Songti TC', 'STSong', serif;
+  }
+ 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+ 
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    position: relative;
+  }
+ 
+  /* the binding rule — full-height line on the left, like a notebook spine */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 32px;
+    width: 1px;
+    background: var(--ink);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+ 
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 40px 96px 92px;
+  }
+ 
+  /* ===== masthead ===== */
+ 
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 56px;
+  }
+ 
+  .wordmark {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+ 
+  .meta {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+ 
+  /* ===== intro ===== */
+ 
+  .intro {
+    margin-bottom: 72px;
+    max-width: 520px;
+  }
+ 
+  .intro-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 16px;
+  }
+ 
+  .intro-body {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--ink);
+  }
+ 
+  .intro-body em {
+    font-style: italic;
+  }
+ 
+  /* ===== section labels ===== */
+ 
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+  }
+ 
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ink);
+    opacity: 0.2;
+  }
+ 
+  /* ===== catalog entries ===== */
+ 
+  .catalog {
+    margin-bottom: 72px;
+  }
+ 
+  .entry {
+    display: grid;
+    grid-template-columns: 48px 56px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(23, 20, 16, 0.12);
+    text-decoration: none;
+    color: inherit;
+    transition: background 120ms ease;
+    position: relative;
+  }
+ 
+  .entry:hover {
+    background: rgba(23, 20, 16, 0.03);
+    margin: 0 -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+ 
+  .entry:first-child {
+    border-top: 1px solid rgba(23, 20, 16, 0.12);
+  }
+ 
+  .entry-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 24px;
+    color: var(--ink-mute);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+ 
+  .entry-num-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    align-self: center;
+    margin-right: 2px;
+  }
+ 
+  .entry-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper);
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+ 
+  /* placeholder styling — replace with actual icon images later */
+  .entry-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+ 
+  .entry-body {
+    min-width: 0;
+  }
+ 
+  .entry-name {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 2px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+ 
+  .entry-name-han {
+    font-family: var(--han);
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink-mute);
+    font-weight: 400;
+  }
+ 
+  .entry-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-mute);
+    line-height: 1.3;
+  }
+ 
+  .entry-arrow {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+ 
+  .entry:hover .entry-arrow {
+    color: var(--accent);
+  }
+ 
+  /* ===== forthcoming ===== */
+ 
+  .forthcoming .entry {
+    opacity: 0.55;
+    cursor: default;
+  }
+ 
+  .forthcoming .entry:hover {
+    background: transparent;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+ 
+  .forthcoming .entry-num-dot {
+    background: transparent;
+    border: 1px solid var(--ink-mute);
+    width: 5px;
+    height: 5px;
+  }
+ 
+  .forthcoming .entry-icon {
+    background: transparent;
+    border: 1px dashed rgba(23, 20, 16, 0.25);
+    color: transparent;
+  }
+ 
+  /* ===== colophon ===== */
+ 
+  .colophon {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+ 
+  .colophon a {
+    color: var(--ink-mute);
+    text-decoration: none;
+    transition: color 120ms ease;
+  }
+ 
+  .colophon a:hover {
+    color: var(--accent);
+  }
+ 
+  .colophon-left {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+ 
+  /* ===== responsive ===== */
+ 
+  @media (max-width: 640px) {
+    body::before {
+      left: 16px;
     }
-    
-    func updateUIViewController(_ vc: SFSafariViewController, context: Context) {}
-}
+    .page {
+      padding: 40px 24px 64px 48px;
+    }
+    .intro-body {
+      font-size: 19px;
+    }
+    .entry {
+      grid-template-columns: 32px 44px 1fr;
+      gap: 14px;
+      padding: 20px 0;
+    }
+    .entry-num {
+      font-size: 18px;
+    }
+    .entry-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+    }
+    .entry-arrow {
+      grid-column: 2 / -1;
+      margin-top: 4px;
+      padding-left: 58px;
+      margin-left: -58px;
+    }
+    .entry-name {
+      font-size: 16px;
+    }
+    .entry-tagline {
+      font-size: 14px;
+    }
+    .colophon {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+ 
+<div class="page">
+ 
+  <header class="masthead">
+    <div class="wordmark">2B Studio</div>
+    <div class="meta">London · MMXXVI</div>
+  </header>
+ 
+  <section class="intro">
+    <div class="intro-eyebrow">Catalogue of apps</div>
+    <p class="intro-body">
+      Small, deliberate tools for iPhone and iPad. Made in London by <em>Kuan</em>. Each one does a single thing — carefully.
+    </p>
+  </section>
+ 
+  <section class="catalog">
+    <div class="section-label">Available</div>
+ 
+    <a class="entry" href="https://apps.apple.com/app/id6786406036" target="_blank" rel="noopener">
+      <div class="entry-num"><span class="entry-num-dot"></span>No. 01</div>
+      <div class="entry-icon">Q</div>
+      <div class="entry-body">
+        <div class="entry-name">Quartet <span class="entry-name-han">焦段相機</span></div>
+        <div class="entry-tagline">Compare focal lengths, live.</div>
+      </div>
+      <div class="entry-arrow">App Store →</div>
+    </a>
+ 
+    <a class="entry" href="#" target="_blank" rel="noopener">
+      <div class="entry-num"><span class="entry-num-dot"></span>No. 02</div>
+      <div class="entry-icon">S</div>
+      <div class="entry-body">
+        <div class="entry-name">Second Guess <span class="entry-name-han">我畫我猜</span></div>
+        <div class="entry-tagline">Draw fast. Guess yourself.</div>
+      </div>
+      <div class="entry-arrow">App Store →</div>
+    </a>
+ 
+    <a class="entry" href="#" target="_blank" rel="noopener">
+      <div class="entry-num"><span class="entry-num-dot"></span>No. 03</div>
+      <div class="entry-icon">D</div>
+      <div class="entry-body">
+        <div class="entry-name">Dictation Lab <span class="entry-name-han">聽寫實驗室</span></div>
+        <div class="entry-tagline">English handwriting dictation for adults.</div>
+      </div>
+      <div class="entry-arrow">App Store →</div>
+    </a>
+  </section>
+ 
+  <section class="catalog forthcoming">
+    <div class="section-label">Forthcoming</div>
+ 
+    <div class="entry">
+      <div class="entry-num"><span class="entry-num-dot"></span>No. 04</div>
+      <div class="entry-icon">H</div>
+      <div class="entry-body">
+        <div class="entry-name">Halfframe <span class="entry-name-han">半格</span></div>
+        <div class="entry-tagline">Two directions, one frame.</div>
+      </div>
+      <div class="entry-arrow">In review</div>
+    </div>
+ 
+    <div class="entry">
+      <div class="entry-num"><span class="entry-num-dot"></span>No. 05</div>
+      <div class="entry-icon">G</div>
+      <div class="entry-body">
+        <div class="entry-name">光 <span class="entry-name-han">相簿裡的世界地圖</span></div>
+        <div class="entry-tagline">A world map of your photos.</div>
+      </div>
+      <div class="entry-arrow">In review</div>
+    </div>
+  </section>
+ 
+  <footer class="colophon">
+    <div class="colophon-left">
+      <span>© MMXXVI 2B Studio</span>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:crownhuang0116@gmail.com">Contact</a>
+    </div>
+    <div>Made in London</div>
+  </footer>
+ 
+</div>
+ 
+</body>
+</html>
+ 
