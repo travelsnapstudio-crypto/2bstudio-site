@@ -1,59 +1,40 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2B Studio</title>
-  <style>
-    body {
-      margin: 0;
-      background: #ECE9E2;
-      color: #171410;
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.55;
-    }
-    main {
-      max-width: 720px;
-      padding: 96px 28px;
-      margin: 0 auto;
-    }
-    h1 {
-      font-size: 42px;
-      letter-spacing: -0.03em;
-      margin: 0 0 48px;
-    }
-    h2 {
-      font-size: 18px;
-      font-weight: 500;
-      margin: 48px 0 12px;
-    }
-    p {
-      font-size: 17px;
-      margin: 0 0 16px;
-      color: rgba(23, 20, 16, 0.72);
-    }
-    a {
-      color: #171410;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>2B Studio</h1>
+import SafariServices
+import SwiftUI
 
-    <p>Small iOS tools, made with care.</p>
-    <p>One app, one purpose, no noise.</p>
+struct SettingsView: View {
+    @State private var showingStudio = false
+    
+    var body: some View {
+        List {
+            // ...其他設定
+            
+            Section {
+                Button {
+                    showingStudio = true
+                } label: {
+                    HStack {
+                        Text("Made by 2B Studio")
+                        Spacer()
+                        Image(systemName: "arrow.up.right")
+                            .foregroundStyle(.secondary)
+                            .font(.footnote)
+                    }
+                }
+                .foregroundStyle(.primary)
+            }
+        }
+        .sheet(isPresented: $showingStudio) {
+            SafariView(url: URL(string: "https://kuan-london.github.io/apps/")!)
+        }
+    }
+}
 
-    <h2>Apps</h2>
-    <p>Dictation Lab is currently in development.</p>
-
-    <h2>Support</h2>
-    <p>For support, bug reports, or questions, contact <a href="mailto:support@2bstudio.app">support@2bstudio.app</a>.</p>
-
-    <h2>Privacy</h2>
-    <p>Privacy information will be added before release.</p>
-  </main>
-</body>
-</html>
+struct SafariView: UIViewControllerRepresentable {
+    let url: URL
+    
+    func makeUIViewController(context: Context) -> SFSafariViewController {
+        SFSafariViewController(url: url)
+    }
+    
+    func updateUIViewController(_ vc: SFSafariViewController, context: Context) {}
+}
