@@ -1,6 +1,3 @@
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy — 2B Studio</title>
 <meta name="description" content="Privacy policy for 2B Studio apps.">
- 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
- 
+
 <style>
   :root {
     --paper: #ECE9E2;
@@ -24,11 +21,11 @@
     --serif: 'Fraunces', 'Times New Roman', serif;
     --han: 'Noto Serif TC', 'Songti TC', 'STSong', serif;
   }
- 
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
   html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
- 
+
   body {
     background: var(--paper);
     color: var(--ink);
@@ -38,7 +35,7 @@
     min-height: 100vh;
     position: relative;
   }
- 
+
   /* binding rule — same as index */
   body::before {
     content: '';
@@ -51,15 +48,15 @@
     opacity: 0.15;
     pointer-events: none;
   }
- 
+
   .page {
     max-width: 720px;
     margin: 0 auto;
     padding: 56px 40px 96px 92px;
   }
- 
+
   /* ===== masthead (same as index, but 2B STUDIO is a link back home) ===== */
- 
+
   .masthead {
     display: flex;
     justify-content: space-between;
@@ -68,7 +65,7 @@
     border-bottom: 1px solid var(--ink);
     margin-bottom: 56px;
   }
- 
+
   .wordmark {
     font-family: var(--sans);
     font-weight: 600;
@@ -79,11 +76,11 @@
     text-decoration: none;
     transition: color 120ms ease;
   }
- 
+
   .wordmark:hover {
     color: var(--accent);
   }
- 
+
   .meta {
     font-family: var(--sans);
     font-weight: 400;
@@ -92,13 +89,13 @@
     text-transform: uppercase;
     color: var(--ink-mute);
   }
- 
+
   /* ===== document header ===== */
- 
+
   .doc-header {
     margin-bottom: 56px;
   }
- 
+
   .doc-eyebrow {
     font-family: var(--sans);
     font-size: 11px;
@@ -107,7 +104,7 @@
     color: var(--ink-mute);
     margin-bottom: 16px;
   }
- 
+
   .doc-title {
     font-family: var(--serif);
     font-weight: 400;
@@ -117,16 +114,16 @@
     color: var(--ink);
     margin-bottom: 16px;
   }
- 
+
   .doc-date {
     font-family: var(--sans);
     font-size: 13px;
     color: var(--ink-mute);
     letter-spacing: 0.02em;
   }
- 
+
   /* ===== body copy ===== */
- 
+
   .doc-intro {
     font-family: var(--serif);
     font-size: 19px;
@@ -135,7 +132,7 @@
     margin-bottom: 56px;
     max-width: 560px;
   }
- 
+
   h2 {
     font-family: var(--sans);
     font-size: 11px;
@@ -147,7 +144,7 @@
     padding-bottom: 8px;
     border-bottom: 1px solid rgba(23, 20, 16, 0.15);
   }
- 
+
   h3 {
     font-family: var(--sans);
     font-size: 14px;
@@ -156,7 +153,7 @@
     margin: 28px 0 10px;
     letter-spacing: -0.005em;
   }
- 
+
   p {
     font-family: var(--sans);
     font-size: 15px;
@@ -165,12 +162,30 @@
     margin-bottom: 14px;
     max-width: 620px;
   }
- 
+
   p strong {
     font-weight: 600;
     color: var(--ink);
   }
- 
+
+  ul {
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 14px 0;
+    padding-left: 20px;
+    max-width: 620px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  li::marker {
+    color: var(--ink-mute);
+  }
+
   a {
     color: var(--ink);
     text-decoration: underline;
@@ -178,21 +193,21 @@
     text-underline-offset: 3px;
     transition: text-decoration-color 120ms ease;
   }
- 
+
   a:hover {
     text-decoration-color: var(--accent);
     color: var(--accent);
   }
- 
+
   /* ===== app-specific section (Guang) ===== */
- 
+
   .app-section {
     margin: 56px 0;
     padding: 32px 32px 32px 28px;
     border-left: 2px solid var(--accent);
     background: rgba(255, 255, 255, 0.35);
   }
- 
+
   .app-section h2 {
     border-bottom: none;
     margin-top: 0;
@@ -201,7 +216,7 @@
     color: var(--ink);
     font-size: 12px;
   }
- 
+
   .app-section-name {
     font-family: var(--serif);
     font-size: 24px;
@@ -210,13 +225,13 @@
     margin-bottom: 8px;
     letter-spacing: -0.01em;
   }
- 
+
   .app-section-name .han {
     font-family: var(--han);
     color: var(--ink-mute);
     margin-left: 6px;
   }
- 
+
   .app-section-scope {
     font-family: var(--sans);
     font-size: 13px;
@@ -226,9 +241,9 @@
     padding-bottom: 16px;
     border-bottom: 1px solid rgba(23, 20, 16, 0.12);
   }
- 
+
   /* ===== colophon ===== */
- 
+
   .colophon {
     margin-top: 96px;
     padding-top: 32px;
@@ -244,25 +259,25 @@
     flex-wrap: wrap;
     gap: 16px;
   }
- 
+
   .colophon a {
     color: var(--ink-mute);
     text-decoration: none;
     transition: color 120ms ease;
   }
- 
+
   .colophon a:hover {
     color: var(--accent);
   }
- 
+
   .colophon-left {
     display: flex;
     gap: 24px;
     flex-wrap: wrap;
   }
- 
+
   /* ===== responsive ===== */
- 
+
   @media (max-width: 640px) {
     body::before {
       left: 16px;
@@ -284,67 +299,101 @@
       align-items: flex-start;
     }
   }
- 
+
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }
 </style>
 </head>
 <body>
- 
+
 <div class="page">
- 
+
   <header class="masthead">
     <a href="/" class="wordmark">2B Studio</a>
     <div class="meta">London · MMXXVI</div>
   </header>
- 
+
   <div class="doc-header">
     <div class="doc-eyebrow">Legal</div>
     <h1 class="doc-title">Privacy Policy</h1>
-    <div class="doc-date">Last updated: 1 August 2026</div>
+    <div class="doc-date">Last updated: 25 August 2026</div>
   </div>
- 
+
   <p class="doc-intro">
     2B Studio makes small iOS apps. This policy explains how our apps and support channels handle information.
   </p>
- 
+
   <h2>Information we collect</h2>
-  <p>Our apps do not collect personal information unless a specific app clearly says otherwise.</p>
+  <p>Most of our apps do not collect personal information. Where an app does — for example one that uses an account, cloud storage, or social features — the app-specific section below explains what is collected and why.</p>
   <p>We do not sell personal information. We do not use third-party advertising trackers.</p>
- 
+
   <h2>Support email</h2>
   <p>If you contact us by email, we receive the email address you use, the contents of your message, and any information you choose to include. We use this only to reply to support requests, bug reports, or questions.</p>
- 
+
   <h2>App data</h2>
-  <p>Where possible, app data is stored on your device. If a future app adds account features, cloud sync, social features, or AI services, this policy will be updated before release.</p>
- 
+  <p>Where possible, app data is stored on your device. Apps that use account features, cloud storage, social features, or AI services are described in the app-specific sections below.</p>
+
   <section class="app-section">
     <h2>App-specific</h2>
     <div class="app-section-name">Guang <span class="han">光</span></div>
     <p class="app-section-scope">Applies only to Guang (光). If you use another 2B Studio app, you can skip this section.</p>
- 
+
     <p>Guang reads the date and location that your camera already wrote into your photos, and uses them to light up the cities you have been to. Your photos stay in your iPhone photo library. We do not upload, copy, or back them up, and all statistics are calculated on your device.</p>
- 
+
     <h3>Maps (Mapbox)</h3>
     <p>The map in Guang is provided by Mapbox. When the map is shown, the app requests map tiles from Mapbox. That request carries the area of the map you are currently looking at, along with basic device information such as device model, operating system version, and Mapbox SDK version.</p>
     <p>Mapbox telemetry (anonymous usage and location reporting) is <strong>turned off by default</strong> in Guang. You can turn it on or off yourself at any time inside the app, under <strong>You → Privacy → Mapbox anonymous usage statistics</strong> (在 App 裡是「我 → 隱私 → Mapbox 匿名使用統計」).</p>
     <p>We do not send your photos, the contents of your photo library, or the list of cities the app has found to Mapbox, or to anyone else.</p>
     <p>Mapbox has its own privacy policy: <a href="https://www.mapbox.com/legal/privacy">mapbox.com/legal/privacy</a>.</p>
   </section>
- 
+
+  <section class="app-section">
+    <h2>App-specific</h2>
+    <div class="app-section-name">Passing Notes</div>
+    <p class="app-section-scope">Applies only to Passing Notes. If you use another 2B Studio app, you can skip this section.</p>
+
+    <p>Passing Notes lets adults send one short handwritten note to a stranger and, if both people choose to, write back. Unlike our other apps, Passing Notes has an account and stores what you write on a server. This section explains exactly what that means.</p>
+
+    <h3>Your account</h3>
+    <p>You sign in with Apple. We ask Apple for no name and no email address. What we store is the anonymous, app-specific identifier Apple gives us, and the birth year you enter to confirm you are 18 or older. There is no display name, no profile photo, no biography and no location. Other people using the app never see any identifier for you.</p>
+
+    <h3>What you write</h3>
+    <p>Notes, replies and messages are handwriting. They are stored as the strokes you drew, not as typed text, and they are held on our server so a note can drift to another person and so a conversation can be shown to both of you. Handwritten content may be checked automatically for safety before it is shown to anyone.</p>
+
+    <h3>Checks made on your device</h3>
+    <p>Before a note is sent, the app reads your handwriting on your device to look for contact details and content that breaks our guidelines. That reading happens entirely on your iPhone or iPad. The recognised text is not saved, not written to any log, and never sent to us.</p>
+
+    <h3>How long things are kept</h3>
+    <ul>
+      <li>A note that drifts for three days without being picked up comes back to you, and is deleted 7 days later.</li>
+      <li>A conversation is deleted 30 days after it ends.</li>
+      <li>Content that does not pass a safety check is deleted after 24 hours.</li>
+      <li>Content that is reported is kept for 90 days so it can be reviewed, then deleted.</li>
+    </ul>
+
+    <h3>Reporting and blocking</h3>
+    <p>You can report or block from any note, reply or message you receive. A report records which piece of content was reported, who reported it and who wrote it, and keeps that content for 90 days so we can review it. Blocking stops the two of you being paired again. Neither action reveals your identity to the other person.</p>
+
+    <h3>Deleting your account</h3>
+    <p>Settings → Delete Account permanently removes your account and everything you have written — notes, replies and messages. This cannot be undone.</p>
+
+    <h3>Where it is stored</h3>
+    <p>Passing Notes data is stored on servers operated by Render. We do not sell it, and we do not use advertising trackers.</p>
+  </section>
+
   <h2>Analytics and diagnostics</h2>
   <p>We may use information provided by Apple, such as crash reports, diagnostics, and App Store analytics, to understand and improve our apps. This information is handled according to Apple's privacy practices and your device settings.</p>
- 
+
   <h2>Children</h2>
   <p>Our apps are not designed to knowingly collect personal information from children. If you believe a child has provided personal information to us, contact us and we will delete it where applicable.</p>
- 
+
   <h2>Data retention and deletion</h2>
   <p>Support emails may be retained as long as needed to handle the request and maintain a record of app support. You may request deletion of support correspondence by contacting us.</p>
- 
+
   <h2>Contact</h2>
   <p>For privacy questions or deletion requests, contact <a href="mailto:privacy@2bstudio.app">privacy@2bstudio.app</a>.</p>
- 
+
   <footer class="colophon">
     <div class="colophon-left">
       <span>© MMXXVI 2B Studio</span>
@@ -353,11 +402,8 @@
     </div>
     <div>Made in London</div>
   </footer>
- 
+
 </div>
- 
+
 </body>
 </html>
- 
-
-
