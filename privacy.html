@@ -317,7 +317,7 @@
   <div class="doc-header">
     <div class="doc-eyebrow">Legal</div>
     <h1 class="doc-title">Privacy Policy</h1>
-    <div class="doc-date">Last updated: 13 December 2026</div>
+    <div class="doc-date">Last updated: 25 December 2026</div>
   </div>
 
   <p class="doc-intro">
@@ -325,7 +325,7 @@
   </p>
 
   <h2>Information we collect</h2>
-  <p>The information our apps collect varies by app. The app-specific sections below explain what is collected and why, including anonymous usage statistics in Queen Ant (蟻后).</p>
+  <p>The information our apps collect varies by app. The app-specific sections below explain what is collected and why, including anonymous usage statistics in Queen Ant (蟻后) and TeaTap (八卦蒟蒻), and the use of an AI service in TeaTap.</p>
   <p>We do not sell personal information. We do not use third-party advertising trackers.</p>
 
   <h2>Support email</h2>
@@ -407,9 +407,41 @@
     <p>For privacy questions, contact <a href="mailto:privacy@2bstudio.app">privacy@2bstudio.app</a>.</p>
   </section>
 
+  <section class="app-section">
+    <h2>App-specific</h2>
+    <div class="app-section-name">TeaTap <span class="han">八卦蒟蒻</span></div>
+    <p class="app-section-scope">Applies only to TeaTap (八卦蒟蒻). If you use another 2B Studio app, you can skip this section.</p>
+
+    <p>TeaTap translates and explains foreign-language comments that appear in a screenshot. It has no accounts and no sign-in.</p>
+
+    <h3>Your screenshots</h3>
+    <p>The screenshot is read on your device, using Apple's on-device text recognition. The image itself is never uploaded, and TeaTap does not save it. The app only sees the screenshot you choose with the photo picker, or the one the Shortcuts app passes to TeaTap when you run its shortcut (for example with Back Tap).</p>
+
+    <h3>Text sent to an AI service</h3>
+    <p>To translate and explain the comments, TeaTap sends the text recognised from your screenshot (not the image) to a translation service that we operate on Cloudflare. That service passes the text to the Claude API provided by Anthropic, which produces the translation, the explanation of slang and the summary, and sends them back to the app. Our service does not store or log the text or the results. Anthropic processes the text under its own terms and privacy policy: <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>. Cloudflare handles the network request, which includes technical information such as an IP address.</p>
+    <p>The recognised text can include usernames and anything else visible in the comments you captured. Please do not capture private conversations that you do not want processed by an AI service.</p>
+    <p>When your device is offline, TeaTap can fall back to Apple's on-device translation. In that case nothing leaves your device.</p>
+
+    <h3>Anonymous identifier and free quota</h3>
+    <p>TeaTap creates a random identifier the first time it opens and keeps it in your device's Keychain, so it survives reinstalling the app. It is not linked to your name, Apple ID or any other identity. Our server uses it to count your free daily and welcome translations and to limit abuse, and stores it together with those counters.</p>
+
+    <h3>Anonymous usage statistics</h3>
+    <p>TeaTap sends anonymous statistics to our own server, without any third-party analytics service: which view you opened (translation, slang or summary), whether a request succeeded or failed and why, how long it took, and roughly how large it was. These statistics contain no screenshots, comment text, translations or usernames. They are linked to the anonymous identifier above and are not used for tracking across apps or websites, or for advertising.</p>
+    <p>Anonymous usage statistics are <strong>turned on by default</strong>. You can turn them off at any time in the app's <strong>Settings</strong> (設定 → 匿名使用統計). Once turned off, no further statistics are sent.</p>
+
+    <h3>What we do not collect</h3>
+    <p>TeaTap does not collect your name, email address, phone number, contacts, location or advertising identifier. We do not sell your information, show ads, or track you across other companies' apps and websites.</p>
+
+    <h3>Permissions</h3>
+    <p><strong>Photos:</strong> TeaTap reads only the single screenshot that you pick. It does not browse or read the rest of your photo library.</p>
+
+    <h3>Contact</h3>
+    <p>For privacy questions or deletion requests, contact <a href="mailto:privacy@2bstudio.app">privacy@2bstudio.app</a>.</p>
+  </section>
+
   <h2>Analytics and diagnostics</h2>
   <p>We may use information provided by Apple, such as crash reports, diagnostics, and App Store analytics, to understand and improve our apps. This information is handled according to Apple's privacy practices and your device settings.</p>
-  <p>Some apps (currently Queen Ant) also use TelemetryDeck for anonymous usage statistics; see the app-specific section above for details.</p>
+  <p>Queen Ant also uses TelemetryDeck for anonymous usage statistics. TeaTap sends anonymous usage statistics to our own server and uses no third-party analytics service. See the app-specific sections above for details.</p>
 
   <h2>Children</h2>
   <p>Our apps are not designed to knowingly collect personal information from children. If you believe a child has provided personal information to us, contact us and we will delete it where applicable.</p>
