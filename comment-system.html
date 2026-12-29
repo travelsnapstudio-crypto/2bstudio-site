@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自己做一套留言自動私訊系統 — 2B Studio</title>
+<meta name="description" content="有人留關鍵字就自動私訊連結。一份規格加一段指令，交給 Claude Code 做。">
+<style>
+  :root { --paper:#ECE9E2; --card:#F7F5F0; --ink:#171410; --mute:#6B655C; --accent:#E03B2C; --line:rgba(23,20,16,.16);
+    --sans:-apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans TC',sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--paper); color:var(--ink); font:16px/1.75 var(--sans); -webkit-text-size-adjust:100%; }
+  .page { max-width:720px; margin:0 auto; padding:32px 20px 80px; }
+  .wordmark { display:block; font-weight:600; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); text-decoration:none; padding-bottom:16px; border-bottom:1px solid var(--ink); margin-bottom:32px; }
+  h1 { font-size:27px; line-height:1.35; margin-bottom:8px; text-wrap:balance; }
+  h2 { font-size:21px; line-height:1.4; margin:44px 0 12px; padding-top:20px; border-top:1px solid var(--line); }
+  h3 { font-size:17px; margin:28px 0 8px; }
+  p { margin:12px 0; }
+  ul,ol { margin:12px 0 12px 1.4em; }
+  li { margin:6px 0; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; line-height:1.5; }
+  th,td { border-bottom:1px solid var(--line); padding:9px 6px; text-align:left; vertical-align:top; }
+  thead th { border-bottom-color:var(--ink); }
+  tbody th { font-weight:600; white-space:nowrap; }
+  .prompt { background:var(--card); border:1px solid var(--line); border-radius:12px; margin:16px 0; overflow:hidden; }
+  .bar { display:flex; justify-content:space-between; align-items:center; padding:8px 8px 8px 16px; border-bottom:1px solid var(--line); font-size:13px; color:var(--mute); }
+  button { font:600 14px var(--sans); background:var(--ink); color:var(--paper); border:0; border-radius:8px; min-height:40px; min-width:84px; padding:0 16px; cursor:pointer; }
+  button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  button.done { background:var(--accent); }
+  pre { font:13px/1.7 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; -webkit-user-select:text; user-select:text; }
+</style>
+<style>
+  .spec pre { max-height:320px; overflow:auto; }
+  .steps li { margin:10px 0; }
+</style>
+</head>
+<body>
+<main class="page">
+<a class="wordmark" href="/">2B Studio</a>
+<h1>自己做一套留言自動私訊系統</h1>
+<p>有人在你的貼文留關鍵字，就自動公開回覆、私訊連結。這是我用來取代 ManyChat 的做法，程式不用自己寫，交給 Claude Code。</p>
+<h2>先準備這 4 樣</h2>
+<ul>
+<li>Instagram 專業帳號（商業或創作者）</li>
+<li>Meta 開發者帳號</li>
+<li>Cloudflare 帳號（小帳號通常在免費額度內）</li>
+<li>Claude Code</li>
+</ul>
+<h2>三個步驟</h2>
+<ol class="steps">
+<li>開一個新資料夾，按下面的「複製」，把規格存成 <strong>spec.md</strong>。</li>
+<li>打開 Claude Code，貼上「第一段指令」。</li>
+<li>照它寫的步驟在 Meta 後台點完，用另一個帳號留言 <strong>test123</strong>，收到私訊就繼續做下去。</li>
+</ol>
+<h3>規格（spec.md）</h3>
+<div class="prompt spec"><div class="bar"><span>整份複製，框內可以捲動</span><button type="button" data-for="spec">複製</button></div><pre id="spec"># 留言關鍵字自動私訊系統 spec
+
+## 目標
+有人在我的 Instagram 貼文或 Reels 留言，內容符合關鍵字時：
+1. 公開回覆那則留言（幾句話隨機挑一句）
+2. 私訊留言的人：一段文字＋最多兩顆連結按鈕
+3. 記錄發送次數和點擊數
+不做：AI 自動回覆、群發、「追蹤才傳」、視覺化編輯器、收集 email。
+
+## 技術
+- Cloudflare Workers（TypeScript）＋ D1（SQLite）＋ Cron Triggers
+- Meta 的 Instagram API。新建的 App 多半是 Unified Login（graph.facebook.com、商家系統用戶 token，App 要掛在商家資產管理組合底下）。Meta 常改版，動手前先查官方文件。
+- 所有密鑰（App Secret、Access Token、Verify Token、管理密碼）只用 wrangler secret put 存，不寫進程式碼、git 或 log。
+
+## Meta 後台（我手動做，你寫成 docs/meta-setup.md）
+建立 App → 接上我的 IG 專業帳號 → 產生 token → 設 Webhook（https://&lt;worker 網域&gt;/webhook，訂閱 comments、messages、messaging_postbacks）→ 加隱私權政策網址 → 切到 Live。
+
+## Phase 0：先驗證可行性
+最小 Worker：GET /webhook 回應驗證；POST /webhook 驗簽章後存 raw_events；留言含 test123 就用 Private Reply 傳「測試成功」。
+測試：(1) 開發模式＋有角色帳號 (2) 開發模式＋沒角色帳號 (3) Live 模式＋沒角色帳號 (4) 沒追蹤我的人收到後在哪個收件匣 (5) 我自己留言會不會進事件。
+第 3 項成功才往下做；不成功就停下來，整理原因和選項給我。
+
+## 規則（rules.json，一支影片一段）
+欄位：帳號、是否啟用、適用貼文（全部或指定 media id）、關鍵字、公開回覆句子、私訊文字、按鈕（標題＋網址）。
+比對：先轉小寫、全形轉半形、去 emoji。英文比對整個單字（ant 不能命中 want）；中文用「包含」比對。一則留言只執行第一條符合的規則。要寫單元測試。
+
+## 處理流程
+1. 驗證 X-Hub-Signature-256，不符回 403
+2. 立刻回 200，再用 ctx.waitUntil 處理
+3. 自己的留言、處理過的 comment_id 略過
+4. 同一人同一條規則只私訊一次
+5. 公開回覆＋Private Reply（recipient: comment_id）
+6. 寫入紀錄
+
+## 限制（一定要遵守）
+- 每則留言只能私訊一次，且限 7 天內；對方回覆前不要再傳第二則
+- 呼叫逾時（10 秒）標成「結果未知」，不重送，Meta 常常其實已經送出
+- 收到限流錯誤（code 4、17、32、613）整個佇列暫停 30 分鐘，之後慢慢補送
+- D1 查詢都要有索引，避免把免費額度掃光
+
+## 點擊追蹤與後台
+- 私訊連結改走 /r/&lt;sendId&gt;，記一筆後 302 到目標網址
+- /admin 用 Basic Auth，只讀：每條規則的私訊數、點擊人數、點擊率、最近的失敗原因
+
+## 資料與隱私
+- 只存 IG 使用者 ID、使用者名稱、留言、點擊時間；原始事件保留 14 天，其他 90 天，由 Cron 清理
+- /privacy 頁用白話寫清楚收集什麼、用途、保留多久、怎麼要求刪除
+- token 有期限的話，到期前要在 /admin 顯示提醒
+
+## 驗收
+- 沒有角色的帳號留關鍵字，30 秒內收到公開回覆和私訊
+- 按鈕開對的網址
+- 同一人留言 3 次只收到 1 則私訊
+- 自己留言、不含關鍵字的留言不觸發
+- 簽章錯誤回 403；git 歷史裡沒有任何密鑰
+
+## 交付順序
+1. Phase 0 → 停下來回報 2. 比對模組＋測試 3. 完整處理流程 4. 點擊追蹤＋後台 5. 隱私頁＋資料清理 6. 上線跑一週看數字
+每完成一步回報：做了什麼、怎麼測的、還有什麼不確定。不確定先問我，不要猜。</pre></div>
+<h3>第一段指令</h3>
+<div class="prompt"><div class="bar"><span>貼給 Claude Code</span><button type="button" data-for="first">複製</button></div><pre id="first">請先完整讀過 spec.md，再開始動手。
+1. 先寫 docs/meta-setup.md，一步一步告訴我要在 Meta 後台按哪裡、填什麼。寫完停下來等我說「設定好了」。
+2. 接著只做 Phase 0，帶我跑完 5 項測試，結果寫進 docs/phase0-results.md。
+3. 第 3 項沒通過就停下來，整理原因和可行選項給我。
+4. 所有 token、密碼一律用 wrangler secret put，不准寫進程式碼、git 或印在終端機。
+5. 不確定的地方先問我，不要猜。</pre></div>
+<h2>我做完才知道的事</h2>
+<ul>
+<li>沒追蹤你的人，私訊會進「陌生訊息」。公開回覆裡記得提醒對方去找。</li>
+<li>對方回訊息之前，只能傳一則，要講的話全部放在第一則。</li>
+<li>Meta 有呼叫上限，我的 App 大約每小時 60 到 80 次就會被擋。影片一爆，訊息要排隊慢慢送。</li>
+<li>Meta 後台的步驟自己手動點。卡住就截圖問 AI。</li>
+</ul>
+<p>完全不想碰程式的話，用 ManyChat 就好。</p>
+</main>
+<script>
+  // IG 內建瀏覽器有時不給 clipboard API，所以備用舊方法；兩個都失敗就幫忙選取文字讓人長按複製
+  function legacy(text) {
+    var t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    t.remove(); return ok;
+  }
+  document.querySelectorAll('button[data-for]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pre = document.getElementById(b.dataset.for), text = pre.textContent;
+      function done(ok) {
+        if (!ok) { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+        b.textContent = ok ? '已複製' : '長按複製'; b.classList.add('done');
+        setTimeout(function () { b.textContent = '複製'; b.classList.remove('done'); }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacy(text)); });
+      else done(legacy(text));
+    });
+  });
+</script>
+</body>
+</html>
